@@ -1,6 +1,6 @@
 {
   "name": "o1js-email-verify",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "",
   "author": "",
   "license": "Apache-2.0",
@@ -39,12 +39,9 @@
     "ts-jest": "^28.0.8",
     "typescript": "^5.1"
   },
-  "peerDependencies": {
-    "o1js": "1.4.*"
-  },
   "dependencies": {
+    "@o1js/native": "^0.0.1-dev.be63f",
     "@zk-email/helpers": "^6.0.3",
-    "dynamic-sha256": "^0.2.0",
-    "o1js-rsa": "^0.0.1"
+    "o1js": "^2.10.0-dev.be63f"
   }
 }
