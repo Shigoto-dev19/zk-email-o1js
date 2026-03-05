@@ -1,9 +1,10 @@
-//! Note: Compiling and generating proofs for the existing `emailVerify` circuits is not possible
-//! because the total number of rows far exceeds the 2^16 constraint limit of o1js circuits.
-
-import { Field, ZkProgram, Bytes } from 'o1js';
-import { Bigint2048 } from 'o1js-rsa';
+import fs from 'fs';
+import { Field, ZkProgram, Bytes, setBackend } from 'o1js';
+import { Bigint2048 } from './rsa.js';
 import { emailVerify } from './email-verify.js';
+import { generateInputs } from './generate-inputs.js';
+
+setBackend('native');
 
 class Bytes32 extends Bytes(32) {}
 
@@ -147,3 +148,34 @@ console.log(
   '\nverifyEmailBodyCheck1536 summary: ',
   verifyEmailBodyCheck1536.summary()
 );
+
+// Generate inputs from email-good.eml with 1024-byte body
+const rawEmail = fs.readFileSync('./eml/email-good.eml', 'utf8');
+const inputs = await generateInputs(rawEmail, 1024, 1024);
+
+// Compile
+console.log('\nCompiling...');
+const compileStart = performance.now();
+await verifyEmailZkProgram.compile();
+console.log(`Compiled in ${((performance.now() - compileStart) / 1000).toFixed(1)}s`);
+
+// Generate proof
+console.log('Generating proof...');
+const proveStart = performance.now();
+const proof = await verifyEmailZkProgram.verifyEmailBodyCheck1024(
+  inputs.paddedHeader,
+  inputs.headerHashIndex,
+  inputs.signature,
+  inputs.publicKey,
+  inputs.paddedBodyRemainingBytes,
+  inputs.precomputedHash,
+  inputs.bodyHashIndex,
+  inputs.headerBodyHashIndex
+);
+console.log(`Proof generated in ${((performance.now() - proveStart) / 1000).toFixed(1)}s`);
+
+// Verify proof
+console.log('Verifying proof...');
+const verifyStart = performance.now();
+const isValid = await verifyEmailZkProgram.verify(proof.proof);
+console.log(`Proof valid: ${isValid} (verified in ${((performance.now() - verifyStart) / 1000).toFixed(1)}s`);
