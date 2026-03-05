@@ -1,5 +1,5 @@
 import { Field, Bool, UInt8, Bytes, assert, Provable } from 'o1js';
-import { Bigint2048 } from 'o1js-rsa';
+import { Bigint2048 } from './rsa.js';
 
 export { pkcs1v15Pad, bodyHashRegex, selectSubarray };
 

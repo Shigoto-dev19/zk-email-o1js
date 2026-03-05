@@ -1,7 +1,7 @@
 import { Field, Bytes, Provable, Poseidon } from 'o1js';
-import { Bigint2048, rsaVerify65537 } from 'o1js-rsa';
+import { Bigint2048, rsaVerify65537 } from './rsa.js';
 import { pkcs1v15Pad, bodyHashRegex, selectSubarray } from './utils.js';
-import { dynamicSHA256, partialSHA256 } from 'dynamic-sha256';
+import { dynamicSHA256, partialSHA256 } from './sha256/dynamic-sha256.js';
 
 export { emailVerify };
 

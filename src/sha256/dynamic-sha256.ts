@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
-import { Bytes, Field, UInt32, Gadgets, setBackend } from 'o1js';
+import { Bytes, Field, UInt32, Gadgets } from 'o1js';
 import {
   assertZeroPadding,
   generateMessageBlocks,
@@ -7,8 +7,6 @@ import {
   bytesToWords,
   wordToBytes,
 } from './utils.js';
-
-setBackend('native');
 
 export { dynamicSHA256, partialSHA256 };
 

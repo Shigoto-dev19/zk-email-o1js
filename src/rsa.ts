@@ -8,10 +8,7 @@ import {
   Struct,
   Unconstrained,
   provable,
-  setBackend,
 } from 'o1js';
-
-setBackend('native');
 
 export { Bigint2048, rsaVerify65537 };
 

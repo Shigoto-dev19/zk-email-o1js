@@ -22,6 +22,9 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { generateInputs } from './generate-inputs.js';
 import { emailVerify } from './email-verify.js';
+import { setBackend } from 'o1js';
+
+setBackend('native');
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 // Update this variable to point to your desired EML file

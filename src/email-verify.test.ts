@@ -1,8 +1,9 @@
 import fs from 'fs';
-import { Bytes, Field, UInt8 } from 'o1js';
-import { Bigint2048 } from 'o1js-rsa';
+import { Bytes, Field, UInt8, setBackend } from 'o1js';
+import { Bigint2048 } from './rsa.js';
 import { emailVerify } from './email-verify.js';
 import { EmailVerifyInputs, generateInputs } from './generate-inputs.js';
+setBackend('native');
 
 /**
  * Tests the email verification process using the provided inputs.

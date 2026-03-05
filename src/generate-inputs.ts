@@ -1,7 +1,10 @@
 import { Field, Bytes } from 'o1js';
-import { Bigint2048 } from 'o1js-rsa';
+import { Bigint2048 } from './rsa.js';
 import { verifyDKIMSignature } from '@zk-email/helpers/dist/dkim/index.js';
-import { dynamicSHA256Pad, generatePartialSHA256Inputs } from 'dynamic-sha256';
+import {
+  dynamicSHA256Pad,
+  generatePartialSHA256Inputs,
+} from './sha256/helpers.js';
 
 export { generateInputs, EmailVerifyInputs };
 
